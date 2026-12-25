@@ -1,8 +1,8 @@
 # プライバシーポリシー
 
-最終更新日: 2026年10月4日
+最終更新日: 2026年12月25日
 
-ナチュラル美肌（以下「本アプリ」）における情報の取り扱いについて説明します。
+ナチュラル美肌（iPhone 版と Android 版。以下「本アプリ」）における情報の取り扱いについて説明します。
 **写真も動画も端末の中だけで処理され、外部へ送信されることはありません。**
 
 ## 開発者が収集する情報
@@ -14,24 +14,29 @@
 
 ## 外部との通信
 
-本アプリが外部と通信するのは、広告を表示するためだけです（次の「広告について」）。
-写真・動画・顔のデータが広告のために送られることはありません。
+本アプリが外部と通信するのは、次の2つのためだけです。どちらの場合も、写真・動画・顔のデータが送られることはありません。
+
+- **広告の表示**（次の「広告について」）
+- **新しいバージョンの確認**: 新しいバージョンが出ているかを、1日1回まで App Store（Apple）または Google Play（Google）に問い合わせます。
+  本アプリから、利用者を識別する情報や写真のデータを付けて送ることはありません。Android 版では、評価のお願いの表示にも Google Play の仕組みを使います。
+
+そのほか、
 
 - 利用状況の解析（アナリティクス）を行う仕組みは組み込んでいません
 - 加工・撮影・保存は、通信できない状態（機内モードなど）でもすべて使えます
 
 ## 広告について
 
-バージョン 1.2 から、ホーム・設定・ミラー・編集画面のツールの一覧・保存したあとの画面に、Google LLC の広告配信サービス「AdMob」による広告を表示します。
-ツールで調整している間と、撮影中の画面には表示しません。初めて保存し終えるまでは表示しません。
+ホーム・設定・ミラー・写真を選ぶ画面（iPhone 版だけ）・編集画面・保存したあとの画面に、Google LLC の広告配信サービス「AdMob」による広告を表示します。
+撮影中の画面には表示しません。初めて保存し終えるまでは表示しません。
 
-AdMob は、広告の表示や効果の測定のために、端末に関する情報（IPアドレス、広告用の識別子など）や、
+AdMob は、広告の表示や効果の測定のために、端末に関する情報（IPアドレス、端末やアプリの識別子など）や、
 広告の表示・操作の記録を収集することがあります。これらの扱いは Google のポリシーに従います。
 
 - [Google のプライバシーポリシー](https://policies.google.com/privacy)
 - [Google のサービスを使用するサイトやアプリから収集した情報の Google による使用](https://policies.google.com/technologies/partner-sites)
 
-本アプリは、端末の広告識別子を使う許可（App Tracking Transparency）を求めていません。
+iPhone 版は、端末の広告識別子を使う許可（App Tracking Transparency）を求めていません。Android 版は、広告 ID を使う権限を持っていません。
 
 ## 写真・動画・カメラ・マイク
 
@@ -45,7 +50,8 @@ AdMob は、広告の表示や効果の測定のために、端末に関する�
 ## 顔データ（Face Data）
 
 このアプリは、写真や映像の中で**顔がどこにあるか**を調べるために、Apple の Vision
-フレームワーク（`VNDetectFaceLandmarksRequest`）を利用します。得られるのは、
+フレームワーク（`VNDetectFaceLandmarksRequest`、顔を隠すときは `VNDetectFaceRectanglesRequest` も）を、
+Android 版ではアプリに同梱した MediaPipe（Google が公開している、端末の中で動く部品）を利用します。得られるのは、
 顔の外接矩形と、輪郭・目・眉・鼻・唇・瞳の**位置を表す座標の並び**だけです。
 肌をなめらかにする範囲や、メイクを乗せる位置を決めるために使います。
 
@@ -53,7 +59,7 @@ AdMob は、広告の表示や効果の測定のために、端末に関する�
   ファイルにも設定にも書き出しません。処理が終わると同時に破棄されます。
 - **保存しません。** アプリが端末内に残すのは「最近編集した写真」の
   元画像・サムネイル・加工の設定値（数値）だけで、顔の座標は含まれません。
-- **送信しません。** 顔の座標を端末の外へ送ることはありません。本アプリの通信は広告の表示のためだけで、
+- **送信しません。** 顔の座標を端末の外へ送ることはありません。本アプリの通信は広告の表示と新しいバージョンの確認のためだけで、
   写真や顔のデータは含まれません。したがって第三者へ渡ることもありません。
 - **個人の識別には使いません。** 顔を見分ける・照合する・特徴量（テンプレート）を
   作るといった処理は行いません。同じ人物かどうかを判定する仕組みもありません。
@@ -62,7 +68,8 @@ AdMob は、広告の表示や効果の測定のために、端末に関する�
 
 ## Face Data (English)
 
-This app uses Apple's Vision framework (`VNDetectFaceLandmarksRequest`) solely to
+This app uses Apple's Vision framework (`VNDetectFaceLandmarksRequest`) on iPhone, and the
+bundled on-device MediaPipe library on Android, solely to
 locate where a face is within a photo or video frame. The only values produced are a
 face bounding box and coordinate arrays for the face contour, eyes, eyebrows, nose,
 lips and pupils. They are used to decide which pixels to smooth and where to place
@@ -75,7 +82,7 @@ makeup.
   a thumbnail and the numeric editing settings for "recently edited photos".
   No face coordinates are included.
 - **Not shared or transmitted.** Face data never leaves the device. The app's only network
-  traffic is for displaying ads (Google AdMob), which never includes photos or face data,
+  traffic is for displaying ads (Google AdMob) and checking for new versions, which never includes photos or face data,
   so face data cannot reach us or any third party.
 - **Not used for identification.** The app does not recognise, match, or build a
   template or faceprint for any person, and has no ability to tell whether two
